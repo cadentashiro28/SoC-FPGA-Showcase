@@ -8,6 +8,7 @@ module camera_write (
     input logic enable,
     input logic fifo_full,
     input logic fifo_rst_busy,
+    input logic [5:0] datatype,
 
     output logic [40:0] fifo_wdata,
     output logic fifo_wr_en,
@@ -21,7 +22,7 @@ module camera_write (
     logic vsync_rise;
     logic want_write;
 
-    assign want_write = pixel_data_valid && capturing && !fifo_rst_busy;
+    assign want_write = pixel_data_valid && capturing && !fifo_rst_busy && datatype == 6'h2B;
     assign vsync_rise = (vsync_vc0 && !vsync_prev);
     assign overflow = want_write && fifo_full && !dropping;
     assign fifo_wr_en = want_write && !fifo_full && !dropping;
