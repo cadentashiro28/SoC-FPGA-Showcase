@@ -47,8 +47,9 @@
 /* Exposure control */
 #define IMX219_REG_EXPOSURE		0x015a
 #define IMX219_EXPOSURE_MIN		4
-#define IMX219_EXPOSURE_STEP		1
-#define IMX219_EXPOSURE_DEFAULT		0x640
+#define IMX219_EXPOSURE_STEP	1
+#define IMX219_EXPOSURE_DEFAULT 0x640
+#define IMX219_EXPOSURE_USER    0x6A4
 #define IMX219_EXPOSURE_MAX		65535
 
 /* Analog gai1_n control */
@@ -57,12 +58,14 @@
 #define IMX219_ANA_GAIN_MAX		232
 #define IMX219_ANA_GAIN_STEP		1
 #define IMX219_ANA_GAIN_DEFAULT		0x0
+#define IMX219_ANA_GAIN_USER        200
 
 /* Digital gain control */
 #define IMX219_REG_DIGITAL_GAIN		0x0158
 #define IMX219_DGTL_GAIN_MIN		0x0100
 #define IMX219_DGTL_GAIN_MAX		0x0fff
 #define IMX219_DGTL_GAIN_DEFAULT	0x0100
+#define IMX219_DGTL_GAIN_USER       1500
 #define IMX219_DGTL_GAIN_STEP		1
 
 /* Test Pattern Control */
@@ -73,13 +76,23 @@
 #define IMX219_TEST_PATTERN_GREY_COLOR	3
 #define IMX219_TEST_PATTERN_PN9		4
 
+/* Debug readback (verify against IMX219 datasheet) */
+#define IMX219_REG_FRAME_COUNT		0x0018
+#define IMX219_REG_CSI_LANE_MODE	0x0114
+
 struct imx219_reg { uint16_t addr; uint8_t val; };
 
-void camera_i2c_write_8_bits(uint16_t regAddr, uint8_t value);
-void camera_i2c_write_16_bits(uint16_t regAddr, uint16_t value);
+static void camera_i2c_write_8_bits(uint16_t regAddr, uint8_t value);
+static void camera_i2c_write_16_bits(uint16_t regAddr, uint16_t value);
+static uint8_t camera_i2c_read_8_bits(uint16_t regAddr);
 void i2c_intc();
 void i2c_init();
 uint8_t camera_id_check();
 void camera_init();
+void camera_stream_check();
+void camera_debug_clear();
+void camera_debug_print();
+void camera_set_dgtl_gain(int gain);
+void camera_set_ana_gain(int gain);
 
 #endif
